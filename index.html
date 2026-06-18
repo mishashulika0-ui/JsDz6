@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Завдання</title>
+    <style>
+        #modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border: 2px solid black;
+            z-index: 100;
+        }
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+        }
+
+        #traffic {
+            width: 80px;
+            background: black;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .light {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 5px auto;
+            background: #333;
+        }
+        .red { background: red; }
+        .yellow { background: yellow; }
+        .green { background: green; }
+
+        .book {
+            padding: 8px;
+            margin: 3px 0;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .book.active {
+            background: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Modal</h2>
+    <button onclick="openModal()">Відкрити</button>
+
+    <div id="overlay"></div>
+    <div id="modal">
+        <h3>Hello from Modal Window!</h3>
+        <button onclick="closeModal()">Закрити</button>
+    </div>
+
+    <hr>
+
+    <h2>Світлофор</h2>
+    <div id="traffic">
+        <div class="light" id="red"></div>
+        <div class="light" id="yellow"></div>
+        <div class="light" id="green"></div>
+    </div>
+    <button onclick="nextLight()">Наступний колір</button>
+
+    <hr>
+
+    <h2>Книги</h2>
+    <div id="bookList"></div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        let currentLight = 0;
+        const lights = ['red', 'yellow', 'green'];
+
+        function nextLight() {
+            let prev = lights[currentLight];
+            document.getElementById(prev).className = 'light';
+
+            currentLight = (currentLight + 1) % lights.length;
+
+            let next = lights[currentLight];
+            document.getElementById(next).className = 'light ' + next;
+        }
+
+        const books = [
+            "JavaScript for Kids",
+            "Eloquent JavaScript",
+            "JavaScript: The Good Parts by Douglas Crockford",
+            "Programming JavaScript Applications",
+            "Effective JavaScript: 68 Specific Ways to Harness the Power of JavaScript by David Herman",
+            "JavaScript: The Definitive Guide by David Flanagan",
+            "You Don't Know JS by Kyle Simpson"
+        ];
+
+        const bookList = document.getElementById('bookList');
+        let selected = null;
+
+        for (let i = 0; i < books.length; i++) {
+            let div = document.createElement('div');
+            div.className = 'book';
+            div.textContent = (i + 1) + '. ' + books[i];
+            div.onclick = function() {
+                if (selected) {
+                    selected.className = 'book';
+                }
+                this.className = 'book active';
+                selected = this;
+            };
+            bookList.appendChild(div);
+        }
+    </script>
+
+</body>
+</html>
